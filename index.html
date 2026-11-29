@@ -65,6 +65,8 @@
           <li class="nav-item"><a class="nav-link" href="#students" data-target="#students"><span>Mentoring</span></a></li>
           <li class="nav-item"><a class="nav-link" href="#awards" data-target="#awards"><span>Awards</span></a></li>
           <li class="nav-item"><a class="nav-link" href="#news" data-target="#news"><span>News</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery" data-target="#gallery"><span>Gallery</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#images" data-target="#images"><span>Images</span></a></li>
           <li class="nav-item"><a class="nav-link" href="#service" data-target="#service"><span>Service</span></a></li>
         </ul>
       </div>
@@ -771,6 +773,47 @@
   </div>
 </section>
 
+<!-- ============================ GALLERY ============================ -->
+<section id="gallery" class="home-section wg-pages">
+  <div class="home-section-bg"></div>
+  <div class="container">
+    <div class="row">
+      <div class="section-heading col-12 mb-3">
+        <h1 class="mb-0">Gallery</h1>
+        <p class="gal-intro">Photos from conferences, talks, posters, awards and reviewing, taken from my LinkedIn and Facebook posts. Click a card to see every photo from that post.</p>
+      </div>
+      <div class="col-12">
+        <div class="gal-filters" id="gal-years"></div>
+        <div class="gal-grid" id="gal-grid"><noscript>Enable JavaScript to view the gallery.</noscript></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ IMAGE ARCHIVE ============================ -->
+<section id="images" class="home-section wg-pages">
+  <div class="home-section-bg"></div>
+  <div class="container">
+    <div class="row">
+      <div class="section-heading col-12 mb-3">
+        <h1 class="mb-0">Image Archive</h1>
+        <p class="gal-intro">Every gallery photo as an original file, at the full resolution it was uploaded with. Click a thumbnail to open the original, or use the download button.</p>
+      </div>
+      <div class="col-12">
+        <div class="gal-filters" id="raw-years"></div>
+        <div class="raw-grid" id="raw-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gal-lightbox" id="gal-lightbox" hidden>
+  <button type="button" class="gal-lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="gal-lb-prev" aria-label="Previous photo">&#8249;</button>
+  <figure class="gal-lb-fig"><img id="gal-lb-img" alt=""><figcaption id="gal-lb-cap"></figcaption></figure>
+  <button type="button" class="gal-lb-next" aria-label="Next photo">&#8250;</button>
+</div>
+
 <!-- ============================ SERVICE ============================ -->
 <section id="service" class="home-section wg-pages">
   <div class="home-section-bg"></div>
@@ -903,6 +946,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/wowchemy.min.js"></script>
+<script src="js/gallery.js"></script>
 <button id="to-top" type="button" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
 <script>
 (function () {
