@@ -9,6 +9,8 @@
 
   function fmt(d) { var p = d.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // Tall photos are mostly people: keep the top (faces) in the crop instead of the middle.
+  function focus(im) { return im.h > im.w * 1.05 ? '50% 12%' : '50% 45%'; }
   function srcName(s) { return s === 'linkedin' ? 'LinkedIn' : 'Facebook'; }
 
   function chips(box, years, onPick) {
@@ -59,6 +61,7 @@
         var card = el('button', 'gal-card'); card.type = 'button';
         var cover = el('div', 'gal-cover');
         var img = el('img'); img.loading = 'lazy'; img.src = 'gallery/thumb/' + ev.images[0].file; img.alt = ev.title;
+        img.style.objectPosition = focus(ev.images[0]);
         cover.appendChild(img);
         if (ev.images.length > 1) cover.appendChild(el('span', 'gal-count', ev.images.length + ' photos'));
         var body = el('div', 'gal-body');
@@ -93,6 +96,7 @@
       var a = el('a'); a.href = 'gallery/raw/' + it.file; a.title = it.title + ', ' + it.w + '×' + it.h;
       a.addEventListener('click', function (e) { e.preventDefault(); openLb(all, i); });
       var img = el('img'); img.loading = 'lazy'; img.src = 'gallery/thumb/' + it.file; img.alt = it.title;
+      img.style.objectPosition = focus(it);
       a.appendChild(img); box.appendChild(a);
       box.appendChild(el('span', 'raw-meta', fmt(it.date)));
       var dl = el('a', 'raw-dl', '↓ ' + it.w + '×' + it.h);
