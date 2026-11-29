@@ -103,7 +103,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (!document.getElementById('gal-grid')) return;
+    var hasGal = !!document.getElementById('gal-grid'), hasRaw = !!document.getElementById('raw-grid');
+    if (!hasGal && !hasRaw) return;
     var lbEl = document.getElementById('gal-lightbox');
     lbEl.querySelector('.gal-lb-close').addEventListener('click', closeLb);
     lbEl.querySelector('.gal-lb-prev').addEventListener('click', function () { step(-1); });
@@ -117,10 +118,8 @@
       data = d;
       var years = [];
       d.forEach(function (e) { var y = e.date.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
-      chips(document.getElementById('gal-years'), years, renderGallery);
-      chips(document.getElementById('raw-years'), years, renderRaw);
-      renderGallery(null);
-      renderRaw(null);
+      if (hasGal) { chips(document.getElementById('gal-years'), years, renderGallery); renderGallery(null); }
+      if (hasRaw) { chips(document.getElementById('raw-years'), years, renderRaw); renderRaw(null); }
     });
   });
 })();
