@@ -298,16 +298,17 @@
         <div class="pub-card">
           <div class="pub-card-img"><img src="images/publications/tabpfn-pathology.png" alt="TabPFN pathology audit" loading="lazy"></div>
           <div class="pub-card-body">
-            <div class="pub-title"><a href="https://histopathology-eval.github.io/" target="_blank" rel="noopener">Towards Trustworthy Biological Alignment in TabPFN-Probed Pathology Foundation Models</a></div>
+            <div class="pub-title"><a href="https://histopathology-eval.github.io/" target="_blank" rel="noopener">Decodability Under Control: A Training-Free Audit of Molecular Signal in Pathology Foundation Models</a></div>
             <div class="pub-authors">Ushashi Bhattacharjee*, Alloy Das*, Saria Hannan, <span class="author-highlighted">Tirtho Roy</span>, Koushik Howlader, Soumik Sarkar</div>
-            <div class="pub-venue">arXiv preprint arXiv:2609.29523, 2026. <span class="role-note">(Fourth author)</span></div>
+            <div class="pub-venue">CVPath Workshop at the IEEE/CVF Winter Conference on Applications of Computer Vision (<strong>WACV</strong>) 2027, short paper; extended version on arXiv:2609.29523 (&ldquo;Towards Trustworthy Biological Alignment in TabPFN-Probed Pathology Foundation Models&rdquo;). <span class="role-note">(Accepted &middot; fourth author &middot; ME 592 class project)</span></div>
             <div class="btn-links">
             <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://histopathology-eval.github.io/" target="_blank" rel="noopener" title="Project page" aria-label="Project page"><i class="fas fa-globe"></i></a>
             <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://arxiv.org/abs/2609.29523" target="_blank" rel="noopener" title="arXiv" aria-label="arXiv"><i class="ai ai-arxiv"></i></a>
+            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://openreview.net/forum?id=ST0JbblQwz" target="_blank" rel="noopener" title="OpenReview" aria-label="OpenReview"><i class="fas fa-book-open"></i></a>
             <a class="btn btn-outline-primary btn-page-header btn-sm" data-toggle="collapse" href="#sum-towards-trustworthy-biological-alignment-in" role="button" aria-expanded="false" aria-controls="sum-towards-trustworthy-biological-alignment-in" title="Summary" aria-label="Summary"><i class="fas fa-align-left"></i></a>
             <a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="uploads/bib/towards-trustworthy-biological-alignment-in.bib" title="Cite" aria-label="Cite"><i class="fas fa-quote-right"></i></a>
             </div>
-            <div class="collapse" id="sum-towards-trustworthy-biological-alignment-in"><p class="pub-summary">A training-free framework that audits whether frozen pathology foundation models encode biologically meaningful signal, pairing histology with spatial transcriptomics (<a href="https://huggingface.co/datasets/MahmoodLab/hest" target="_blank" rel="noopener">HEST-1k</a>, 240 samples across breast, skin, and brain) and using <strong>TabPFN</strong> as a standardized probe. Across five encoders, UNI led pathway decodability at <strong>0.303</strong>, but organ-level shift cost <strong>62%</strong> of the pathway signal and section identity stayed linearly decodable up to <strong>214&times; chance</strong> &mdash; while benign augmentations retained &ge;95% performance.</p></div>
+            <div class="collapse" id="sum-towards-trustworthy-biological-alignment-in"><p class="pub-summary">A training-free audit of whether frozen pathology foundation models encode molecular signal. A frozen <strong>TabPFN</strong> probe decodes pathway activity and gene expression from five frozen encoders on <a href="https://huggingface.co/datasets/MahmoodLab/hest" target="_blank" rel="noopener">HEST-1k</a> (240 samples, breast, skin and brain), and the same pipeline then runs negative controls, cross-organ transfer, image perturbations and a within-section permutation. UNI reaches a pathway PCC of <strong>0.303</strong> against 0.016 with shuffled labels and survives stain, blur and rotation, but it loses <strong>62%</strong> with a cross-organ context, and section-level structure alone supports <strong>0.120</strong>. The work started as a class project in ME 592 (Data Analytics and Machine Learning for Cyber-Physical Systems Applications) at Iowa State University.</p></div>
           </div>
         </div>
 
@@ -744,6 +745,10 @@
       <div class="col-12 col-lg-8">
         <table class="news-table">
           <tbody>
+            <tr>
+              <td><i class="fas fa-microscope fa-fw pr-1"></i> December 2026</td>
+              <td>Our training-free audit of pathology foundation models, <a href="https://histopathology-eval.github.io/" target="_blank" rel="noopener">Decodability Under Control</a>, was accepted as a short paper at the CVPath workshop at <a href="https://wacv.thecvf.com/" target="_blank" rel="noopener">WACV 2027</a>. A frozen TabPFN probe reads gene and pathway signal from five frozen encoders on HEST-1k, and four controls test where that signal comes from. The work started as a class project in ME 592 (Data Analytics and Machine Learning for Cyber-Physical Systems Applications) at Iowa State University. Alloy Das will present it. Joint work with Ushashi Bhattacharjee, Alloy Das, Saria Hannan, Koushik Howlader and Prof. Soumik Sarkar. <a href="https://openreview.net/forum?id=ST0JbblQwz" target="_blank" rel="noopener">OpenReview</a>.</td>
+            </tr>
             <tr>
               <td><i class="fas fa-trophy fa-fw pr-1"></i> December 2026</td>
               <td><a href="https://efficient-biomor.github.io/" target="_blank" rel="noopener">bioMoR</a> was accepted to the <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI-27</a> Main Technical Track (Montréal, Feb 16&ndash;23, 2027). bioMoR is the first Mixture-of-Recursions framework for gene- and pathway-level omics learning: biological structure guides the embeddings, the attention and how many recursion steps each token receives. All five reviewers rated it above the acceptance threshold. Joint work with Koushik Howlader, Md Tauhidul Islam and Prof. Wei Le.</td>
