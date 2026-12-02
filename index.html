@@ -589,7 +589,24 @@
           </div>
         </div>
 
-        <div class="pub-theme-head t5" id="pub-other"><h3>Other work</h3><p>Enterprise AI and sustainability</p></div>
+        <div class="pub-theme-head t5" id="pub-other"><h3>Other work</h3><p>Enterprise AI, coding agents and sustainability</p></div>
+
+        <div class="pub-card">
+          <div class="pub-card-img"><img src="images/publications/retirement-contract.png" alt="Code graph of a hypothetical CSV-export retirement and four patches scored by test gate, size and the contract" loading="lazy"></div>
+          <div class="pub-card-body">
+            <div class="pub-title"><a href="https://retirement-contract.github.io/" target="_blank" rel="noopener">Removing Code Needs a Contract: Why Test-Gated Net Reduction Misranks Feature Retirements</a></div>
+            <div class="pub-authors"><span class="author-highlighted">Tirtho Roy</span>, Ushashi Bhattacharjee</div>
+            <div class="pub-venue">AAAI 2027 Workshop on Agentic Software Engineering (<strong>AgenticSE</strong>), Montr&eacute;al, Canada. <span class="role-note">(Accepted &middot; first author)</span></div>
+            <div class="btn-links">
+            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://retirement-contract.github.io/" target="_blank" rel="noopener" title="Project page" aria-label="Project page"><i class="fas fa-globe"></i></a>
+            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://openreview.net/forum?id=OB7SzLyU25" target="_blank" rel="noopener" title="OpenReview" aria-label="OpenReview"><i class="fas fa-book-open"></i></a>
+            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://agenticse-aaai.github.io/" target="_blank" rel="noopener" title="Workshop" aria-label="Workshop"><i class="fas fa-users"></i></a>
+            <a class="btn btn-outline-primary btn-page-header btn-sm" data-toggle="collapse" href="#sum-removing-code-needs-a-contract" role="button" aria-expanded="false" aria-controls="sum-removing-code-needs-a-contract" title="Summary" aria-label="Summary"><i class="fas fa-align-left"></i></a>
+            <a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="uploads/bib/removing-code-needs-a-contract.bib" title="Cite" aria-label="Cite"><i class="fas fa-quote-right"></i></a>
+            </div>
+            <div class="collapse" id="sum-removing-code-needs-a-contract"><p class="pub-summary">When a coding agent retires a feature, a dependency or a dead path, the obvious score keeps patches that pass the tests and rewards how much code is gone. Two short propositions show why that misranks patches: the score prefers a patch that deletes untested required behavior, and no input-output oracle can tell removed code from code behind a dead guard. We propose a <strong>two-sided retirement contract</strong> with structural removal obligations, behavioral keep obligations, an unclassified zone and an uncertain verdict, plus its metrics and a seeded-patch admission test for benchmark tasks.</p></div>
+          </div>
+        </div>
 
         <div class="pub-card">
           <div class="pub-card-img"><img src="images/publications/reversible-forgetting.png" alt="Reversible forgetting lifecycle" loading="lazy"></div>
@@ -761,6 +778,10 @@
       <div class="col-12 col-lg-8">
         <table class="news-table">
           <tbody>
+            <tr>
+              <td><i class="fas fa-code fa-fw pr-1"></i> December 2026</td>
+              <td>Our position paper <a href="https://retirement-contract.github.io/" target="_blank" rel="noopener"><i>Removing Code Needs a Contract: Why Test-Gated Net Reduction Misranks Feature Retirements</i></a> was accepted at the <a href="https://agenticse-aaai.github.io/" target="_blank" rel="noopener">AAAI 2027 Workshop on Agentic Software Engineering (AgenticSE)</a>, Montr&eacute;al, Feb 23, 2027. When a coding agent removes a feature, passing the tests and shrinking the code can rank a harmful patch first. The paper proposes a two-sided contract that states what must go, what must stay and what nobody has decided. Joint work with Ushashi Bhattacharjee. <a href="https://openreview.net/forum?id=OB7SzLyU25" target="_blank" rel="noopener">OpenReview</a>.</td>
+            </tr>
             <tr>
               <td><i class="fas fa-cube fa-fw pr-1"></i> December 2026</td>
               <td>Our position paper <a href="https://mental-chronometry.github.io/" target="_blank" rel="noopener"><i>Mental Chronometry for Vision-Language Models: Claims of Spatial Simulation Need Controlled Cost Curves</i></a> was accepted at the <a href="https://gsr-vlm.org" target="_blank" rel="noopener">AAAI 2027 Workshop on Geometric &amp; Spatial Reasoning in Vision-Language Models (GSR-VLM)</a>. It sets out how reasoning-token cost over a controlled rotation angle, plus tests against narration and retry, can support or rule out a claim that a model simulates space. Joint work with Ushashi Bhattacharjee.</td>
