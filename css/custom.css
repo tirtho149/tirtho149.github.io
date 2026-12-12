@@ -314,3 +314,9 @@ a:hover { color: var(--leaf); }
 .gal-lb-close { top: 1rem; right: 1rem; } .gal-lb-prev { left: 1rem; top: 50%; } .gal-lb-next { right: 1rem; top: 50%; }
 .gal-lb-close:hover, .gal-lb-prev:hover, .gal-lb-next:hover { background: rgba(255,255,255,.25); }
 @media (max-width: 575.98px) { .gal-lb-prev, .gal-lb-next { top: auto; bottom: 1rem; } }
+
+/* Fifth focus area: visual reasoning & agents (2026-12-11) */
+.t6 { --theme: #56782f; --tint: #edf3dc; --tint2: #f8fbef; }
+.dark .t6 { --theme: #c3dc93; }
+.focus-wide { grid-column: 1 / -1; }
+@media (min-width: 1200px) { .pub-themes { grid-template-columns: repeat(5, 1fr); } }
