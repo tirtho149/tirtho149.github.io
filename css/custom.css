@@ -328,3 +328,18 @@ a:hover { color: var(--leaf); }
 .dark .t6 { --theme: #c3dc93; }
 .focus-wide { grid-column: 1 / -1; }
 @media (min-width: 1200px) { .pub-themes { grid-template-columns: repeat(3, 1fr); } }
+
+/* Acceptance ticker, scrolls left to right (2026-12-17) */
+.accept-ticker { display: flex; align-items: center; gap: .75rem; background: var(--leaf-soft); border-bottom: 1px solid var(--leaf-line); padding: .45rem 1rem; font-size: .9rem; overflow: hidden; }
+.ticker-label { flex: none; background: var(--leaf-deep); color: #fff; font-weight: 700; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 4px; }
+.ticker-viewport { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: ticker-ltr 55s linear infinite; }
+.ticker-set { display: flex; flex: none; }
+.ticker-item { white-space: nowrap; padding: 0 1.75rem; color: #33402f; border-right: 1px solid var(--leaf-line); }
+.ticker-item:hover { color: var(--leaf-deep); text-decoration: none; }
+.ticker-item i { color: var(--leaf); }
+.ticker-tier { font-size: .72rem; font-weight: 700; color: var(--leaf-deep); border: 1px solid var(--leaf-line); border-radius: 3px; padding: 0 .3rem; margin-left: .25rem; }
+.accept-ticker:hover .ticker-track, .accept-ticker:focus-within .ticker-track { animation-play-state: paused; }
+@keyframes ticker-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker-viewport { overflow-x: auto; } }
+.dark .accept-ticker { background: #1f2a22; border-color: #33453a; } .dark .ticker-item { color: #c3cdbf; }
