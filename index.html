@@ -269,9 +269,9 @@
         <div class="pub-theme-head t3" id="pub-optimization"><h3>Optimization &amp; geometry</h3><p>What if the constraint is the interesting part?</p></div>
 
         <div class="pub-card">
-          <div class="pub-card-img"><img src="images/publications/fedq-vision.png" alt="FedQ-Vision pipeline" loading="lazy"></div>
+          <div class="pub-card-img"><img src="images/publications/fedq-vision.png" alt="FedQ-Vision: clients with different encoders send a class Gram matrix and whitened anchor profiles once; the server averages each" loading="lazy"></div>
           <div class="pub-card-body">
-            <div class="pub-title"><a href="https://fedqvision.github.io/" target="_blank" rel="noopener">FedQ-Vision: Alignment-Free Federated Visual Learning via Quotient Geometry</a></div>
+            <div class="pub-title"><a href="https://fedqvision.github.io/" target="_blank" rel="noopener">FedQ-Vision: One-Shot Federated Class Geometry across Heterogeneous Vision Encoders with Whitened Shared Anchors</a></div>
             <div class="pub-authors"><span class="author-highlighted">Tirtho Roy</span>, Ushashi Bhattacharjee, Koushik Howlader</div>
             <div class="pub-venue">Under review, 2026. <span class="role-note">(First author)</span></div>
             <div class="btn-links">
@@ -280,7 +280,7 @@
             <a class="btn btn-outline-primary btn-page-header btn-sm" data-toggle="collapse" href="#sum-fedq-vision-alignment-free-federated-visual-learning" role="button" aria-expanded="false" aria-controls="sum-fedq-vision-alignment-free-federated-visual-learning" title="Summary" aria-label="Summary"><i class="fas fa-align-left"></i></a>
             <a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="uploads/bib/fedq-vision-alignment-free-federated-visual-learning.bib" title="Cite" aria-label="Cite"><i class="fas fa-quote-right"></i></a>
             </div>
-            <div class="collapse" id="sum-fedq-vision-alignment-free-federated-visual-learning"><p class="pub-summary">Federated learning across clients running <em>different</em> frozen vision encoders, whose coordinate systems cannot be averaged or aligned. Each client sends only the Gram matrix of its class prototypes &mdash; a coordinate-invariant summary &mdash; and the server recovers a global quotient geometry in a <strong>single round</strong>, with no alignment maps and no representation training. Across six benchmarks under heterogeneous CNN and transformer encoders it gave the best accuracy of all methods, <strong>+9.4 points</strong> over no collaboration, at <strong>one to two orders of magnitude lower communication</strong>.</p></div>
+            <div class="collapse" id="sum-fedq-vision-alignment-free-federated-visual-learning"><p class="pub-summary">Clients in a federation may run <em>different</em> frozen vision encoders, so neither their parameters nor their features can be averaged. FedQ-Vision shares two summaries that do not change when a client rotates its feature space, in a <strong>single round</strong>: the Gram matrix of the class prototypes, and the similarity of each prototype to a small set of shared anchor images. Whitening the anchor profiles decides the outcome. With the same anchors and message, raw profiles classify worse than a client that does not collaborate, and whitened profiles classify better on all six datasets. A learned aligner still recovers class neighborhoods better under extreme label skew.</p></div>
           </div>
         </div>
 
