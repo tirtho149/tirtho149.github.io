@@ -240,6 +240,14 @@ a:hover { color: var(--leaf); }
 .focus-k { margin-top: .45rem; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--theme); }
 .dark .focus-card { background: #1f2a22; border-color: #33453a; } .dark .focus-d { color: #c3cdbf; }
 @media (max-width: 767.98px) { .focus-grid { grid-template-columns: 1fr; } }
+/* Three focus cards side by side (2026-12-17) */
+.focus-grid { grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.focus-grid .focus-card { padding: .8rem .8rem .8rem 2.7rem; }
+.focus-grid .focus-n { left: .65rem; top: .8rem; width: 1.5rem; height: 1.5rem; font-size: .8rem; }
+.focus-grid .focus-name { font-size: 1rem; line-height: 1.25; }
+.focus-grid .focus-q { font-size: .88rem; line-height: 1.35; }
+.focus-grid .focus-d { font-size: .85rem; line-height: 1.4; }
+@media (max-width: 767.98px) { .focus-grid { grid-template-columns: 1fr; } }
 
 /* Research: search and status filters */
 .pub-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0 .2rem; }
