@@ -29,26 +29,50 @@
     jbim: ['Shark Tank pitch analysis', 'https://doi.org/10.1108/JBIM-10-2024-0811']
   };
 
-  /* Line icons drawn in a 100 x 100 box. */
-  var S = 'fill="none" stroke="#1d1d1d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
-  var W = 'fill="#fff" stroke="#1d1d1d" stroke-width="3.2" stroke-linejoin="round"';
+  /* Colour icons drawn in a 100 x 100 box, each set on a white badge. */
+  var K = 'stroke="#263238" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+  var spotC = ['#3949ab', '#8e24aa', '#e53935', '#fb8c00', '#fdd835', '#43a047'];
   var I = {
-    leaf: '<path ' + W + ' d="M18 84C16 46 44 18 86 16C86 56 60 84 18 84Z"/><path ' + S + ' d="M18 84L70 32M40 62L40 44M52 50L66 50"/><circle cx="62" cy="62" r="4.5" fill="#1d1d1d"/><circle cx="72" cy="44" r="3.5" fill="#1d1d1d"/><circle cx="50" cy="34" r="3" fill="#1d1d1d"/>',
-    bug: '<ellipse ' + W + ' cx="50" cy="58" rx="17" ry="25"/><circle ' + W + ' cx="50" cy="26" r="9"/><path ' + S + ' d="M50 36V82M33 48L16 40M33 60L14 60M35 72L18 82M67 48L84 40M67 60L86 60M65 72L82 82M45 19L36 8M55 19L64 8"/>',
-    spots: [0, 1, 2, 3, 4].map(function (r) { return [0, 1, 2, 3].map(function (c) { var x = 22 + c * 19 + (r % 2) * 9, y = 16 + r * 17; return x < 92 ? '<circle ' + ((r * 4 + c) % 5 === 1 ? 'fill="#1d1d1d" stroke="#1d1d1d" stroke-width="3"' : W) + ' cx="' + x + '" cy="' + y + '" r="6.5"/>' : ''; }).join(''); }).join(''),
-    dna: '<path ' + S + ' d="M30 8C30 30 70 34 70 50S30 70 30 92M70 8C70 30 30 34 30 50S70 70 70 92"/><path ' + S + ' d="M36 18H64M42 32H58M42 68H58M36 82H64"/>',
-    microscope: '<path ' + S + ' d="M22 88H82M40 88V78H70M36 78H74"/><path ' + W + ' d="M44 14L56 10L66 44L54 48Z"/><path ' + S + ' d="M60 46L64 60M70 58C82 52 84 34 72 26M40 64L64 58"/>',
-    steth: '<path ' + S + ' d="M28 12V36C28 52 52 52 52 36V12M40 50V64C40 80 70 82 72 64V56"/><circle ' + W + ' cx="72" cy="48" r="9"/><path ' + S + ' d="M10 90H30L36 78L44 96L52 84H90"/>',
-    tooth: '<path ' + W + ' d="M24 20C34 10 44 18 50 18S66 10 76 20C86 32 80 48 76 58C72 70 72 90 64 90C56 90 58 66 50 66S44 90 36 90C28 90 28 70 24 58C20 48 14 32 24 20Z"/><path ' + S + ' d="M36 30C42 34 58 34 64 30"/>',
-    candles: '<path ' + S + ' d="M12 88H88M12 88V12"/><path ' + S + ' d="M28 28V74M50 20V60M72 36V80"/><rect ' + W + ' x="21" y="38" width="14" height="24"/><rect x="43" y="28" width="14" height="22" fill="#1d1d1d"/><rect ' + W + ' x="65" y="46" width="14" height="22"/><path ' + S + ' d="M18 70L40 50L58 58L86 26M76 26H86V36"/>',
-    agent: '<rect ' + W + ' x="10" y="16" width="58" height="46" rx="4"/><path ' + S + ' d="M14 56L32 36L46 50L54 42L66 54"/><circle ' + W + ' cx="64" cy="62" r="17"/><path ' + S + ' d="M76 74L90 88"/><path ' + S + ' d="M56 62H72M64 54V70"/>',
-    memory: '<ellipse ' + W + ' cx="50" cy="20" rx="30" ry="10"/><path ' + W + ' d="M20 20V78C20 84 34 88 50 88S80 84 80 78V20"/><path ' + S + ' d="M20 40C20 46 34 50 50 50S80 46 80 40M20 60C20 66 34 70 50 70S80 66 80 60"/>',
-    loop: '<path ' + S + ' d="M78 40A30 30 0 1 0 80 58"/><path ' + S + ' d="M82 22L78 40L62 34"/><circle cx="50" cy="50" r="7" fill="#1d1d1d"/><path ' + S + ' d="M50 50L50 30M50 50L64 50"/>',
-    fed: '<circle ' + W + ' cx="50" cy="22" r="12"/><circle ' + W + ' cx="18" cy="78" r="10"/><circle ' + W + ' cx="50" cy="84" r="10"/><circle ' + W + ' cx="82" cy="78" r="10"/><path ' + S + ' d="M44 33L22 68M50 34V74M56 33L78 68"/><path ' + S + ' d="M44 22H56M50 16V28"/>',
-    gauge: '<path ' + W + ' d="M10 70A40 40 0 0 1 90 70Z"/><path ' + S + ' d="M22 70A28 28 0 0 1 30 50M50 70L68 40"/><circle cx="50" cy="70" r="5" fill="#1d1d1d"/><path ' + S + ' d="M20 86H80M34 86V80M50 86V78M66 86V80"/>',
-    audit: '<rect ' + W + ' x="18" y="14" width="52" height="72" rx="4"/><path ' + S + ' d="M32 10H56V20H32ZM28 36L34 42L44 30M50 38H62M28 56L34 62L44 50M50 58H62"/><path ' + W + ' d="M64 56L84 62V74C84 84 76 90 70 92C64 90 56 84 56 74V62Z"/><path ' + S + ' d="M64 74L69 79L77 69"/>',
-    hub: '<circle ' + W + ' cx="30" cy="70" r="9"/><circle ' + W + ' cx="56" cy="44" r="9"/><circle ' + W + ' cx="80" cy="62" r="9"/><path ' + S + ' d="M37 64L49 51M64 50L73 57"/><path ' + S + ' d="M50 22A22 22 0 0 1 72 30M50 10A34 34 0 0 1 82 22"/>'
+    leaf: '<path ' + K + ' fill="#5cb85c" d="M14 86C12 44 42 14 88 12C88 56 60 86 14 86Z"/><path ' + K + ' fill="#86d17f" d="M14 86C30 60 52 40 88 12C86 40 70 70 14 86Z" opacity=".9"/><path stroke="#2e7d32" stroke-width="3" fill="none" stroke-linecap="round" d="M14 86L72 28M38 62L36 44M52 48L68 50"/>' +
+      '<circle cx="60" cy="62" r="8" fill="#fdd835"/><circle cx="60" cy="62" r="5" fill="#8d4f1c"/><circle cx="73" cy="40" r="6" fill="#fdd835"/><circle cx="73" cy="40" r="3.6" fill="#8d4f1c"/><circle cx="46" cy="32" r="5" fill="#fdd835"/><circle cx="46" cy="32" r="3" fill="#8d4f1c"/>',
+    bug: '<path fill="#9ccc65" ' + K + ' d="M8 92C30 70 40 40 34 6C52 30 54 64 30 92Z"/>' +
+      '<path ' + K + ' fill="none" d="M44 50L28 40M44 62L26 62M46 74L30 86M76 50L92 40M76 62L94 62M74 74L90 86M54 22L46 8M66 22L74 8"/>' +
+      '<ellipse ' + K + ' fill="#7cb342" cx="60" cy="60" rx="17" ry="26"/><path stroke="#33691e" stroke-width="3" d="M45 52H75M44 62H76M46 72H74"/><circle ' + K + ' fill="#6d4c41" cx="60" cy="28" r="10"/><circle cx="56" cy="26" r="2.6" fill="#fff"/><circle cx="64" cy="26" r="2.6" fill="#fff"/>',
+    spots: (function () { var o = '<circle cx="50" cy="50" r="46" fill="#fce4ec" ' + K + '/>'; var k = 0; for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++) { var x = 18 + c * 15 + (r % 2) * 7.5, y = 20 + r * 15; if ((x - 50) * (x - 50) + (y - 50) * (y - 50) < 1500) { o += '<circle cx="' + x + '" cy="' + y + '" r="6.2" fill="' + spotC[(r * 7 + c * 3) % 6] + '" stroke="#fff" stroke-width="1.5"/>'; k++; } } return o; })(),
+    dna: '<path fill="none" stroke="#e53935" stroke-width="7" stroke-linecap="round" d="M30 8C30 30 70 34 70 50S30 70 30 92"/><path fill="none" stroke="#1e88e5" stroke-width="7" stroke-linecap="round" d="M70 8C70 30 30 34 30 50S70 70 70 92"/>' +
+      '<path stroke="#fdd835" stroke-width="5" stroke-linecap="round" d="M36 18H50M44 32H50M44 68H50M36 82H50"/><path stroke="#43a047" stroke-width="5" stroke-linecap="round" d="M50 18H64M50 32H56M50 68H56M50 82H64"/>',
+    microscope: '<rect ' + K + ' fill="#455a64" x="18" y="82" width="64" height="10" rx="3"/><path ' + K + ' fill="#78909c" d="M66 82C86 72 86 44 70 34L64 42C74 50 72 66 58 74Z"/>' +
+      '<rect ' + K + ' fill="#4fc3f7" x="30" y="66" width="34" height="7" rx="2"/><path ' + K + ' fill="#90a4ae" d="M40 10L54 6L66 46L52 50Z"/><rect ' + K + ' fill="#263238" x="36" y="4" width="20" height="8" rx="2" transform="rotate(-16 46 8)"/><circle cx="58" cy="54" r="5" fill="#e53935"/>',
+    steth: '<path fill="#ef5350" ' + K + ' d="M50 88C30 74 12 60 12 42C12 30 22 22 32 22C40 22 46 26 50 32C54 26 60 22 68 22C78 22 88 30 88 42C88 60 70 74 50 88Z"/>' +
+      '<path fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M18 50H36L42 38L50 64L56 46H82"/>',
+    tooth: '<path ' + K + ' fill="#f48fb1" d="M14 40C14 26 30 20 50 20S86 26 86 40Z"/><path ' + K + ' fill="#ffffff" d="M24 22C34 10 44 18 50 18S66 10 76 22C86 34 80 50 76 60C72 72 72 92 64 92C56 92 58 68 50 68S44 92 36 92C28 92 28 72 24 60C20 50 14 34 24 22Z"/>' +
+      '<path fill="#e3f2fd" d="M34 30C40 26 46 30 42 42C38 50 30 44 34 30Z"/><path fill="#29b6f6" d="M82 6L85 14L93 17L85 20L82 28L79 20L71 17L79 14Z"/><path fill="#29b6f6" d="M12 66L14 71L19 73L14 75L12 80L10 75L5 73L10 71Z"/>',
+    candles: '<rect x="6" y="6" width="88" height="88" rx="10" fill="#263238"/><path stroke="#90a4ae" stroke-width="2.5" d="M24 20V80M44 14V64M64 30V84M82 18V58"/>' +
+      '<rect x="17" y="36" width="14" height="30" rx="2" fill="#26a69a"/><rect x="37" y="24" width="14" height="28" rx="2" fill="#ef5350"/><rect x="57" y="44" width="14" height="30" rx="2" fill="#26a69a"/><rect x="75" y="24" width="14" height="22" rx="2" fill="#26a69a"/>' +
+      '<path fill="none" stroke="#fdd835" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M14 74L38 58L58 66L84 34"/><path fill="#fdd835" d="M90 26L88 42L76 32Z"/>',
+    agent: '<rect ' + K + ' fill="#81d4fa" x="6" y="14" width="66" height="52" rx="6"/><circle cx="56" cy="28" r="7" fill="#ffca28"/><path fill="#66bb6a" d="M7 64L28 38L42 52L52 44L71 64Z"/>' +
+      '<circle ' + K + ' fill="rgba(255,255,255,.55)" cx="62" cy="62" r="18" stroke-width="5" stroke="#5e35b1"/><path stroke="#5e35b1" stroke-width="9" stroke-linecap="round" d="M76 76L90 90"/><path stroke="#5e35b1" stroke-width="3.5" stroke-linecap="round" d="M55 62H69M62 55V69"/>',
+    memory: '<path ' + K + ' fill="#7e57c2" d="M18 22V78C18 86 32 92 50 92S82 86 82 78V22Z"/><path fill="#9575cd" d="M18 42C18 48 32 52 50 52S82 48 82 42V58C82 64 68 68 50 68S18 64 18 58Z"/>' +
+      '<ellipse ' + K + ' fill="#b39ddb" cx="50" cy="22" rx="32" ry="12"/><circle cx="68" cy="40" r="3.4" fill="#69f0ae"/><circle cx="68" cy="60" r="3.4" fill="#69f0ae"/><circle cx="68" cy="80" r="3.4" fill="#ffd740"/>',
+    loop: '<path fill="none" stroke="#ff7043" stroke-width="9" stroke-linecap="round" d="M80 46A31 31 0 0 0 26 28"/><path fill="#ff7043" d="M14 22L34 16L30 38Z"/>' +
+      '<path fill="none" stroke="#26a69a" stroke-width="9" stroke-linecap="round" d="M20 54A31 31 0 0 0 74 72"/><path fill="#26a69a" d="M86 78L66 84L70 62Z"/>' +
+      '<path ' + K + ' fill="#e53935" d="M43 36H57L64 43V57L57 64H43L36 57V43Z"/><path stroke="#fff" stroke-width="3" d="M44 50H56"/>',
+    fed: '<path stroke="#90a4ae" stroke-width="3.5" stroke-dasharray="5 4" d="M50 34L20 72M50 34V76M50 34L80 72"/>' +
+      '<rect ' + K + ' fill="#1e88e5" x="34" y="8" width="32" height="28" rx="5"/><path stroke="#bbdefb" stroke-width="3" d="M40 17H60M40 25H54"/>' +
+      '<circle ' + K + ' fill="#43a047" cx="18" cy="78" r="12"/><circle ' + K + ' fill="#fb8c00" cx="50" cy="84" r="12"/><circle ' + K + ' fill="#8e24aa" cx="82" cy="78" r="12"/>',
+    gauge: '<path fill="#e53935" d="M8 70A42 42 0 0 1 22 40L35 52A24 24 0 0 0 26 70Z"/><path fill="#fdd835" d="M22 40A42 42 0 0 1 78 40L65 52A24 24 0 0 0 35 52Z"/><path fill="#43a047" d="M78 40A42 42 0 0 1 92 70H74A24 24 0 0 0 65 52Z"/>' +
+      '<path stroke="#263238" stroke-width="5" stroke-linecap="round" d="M50 70L72 36"/><circle cx="50" cy="70" r="7" fill="#263238"/><rect x="24" y="80" width="52" height="10" rx="5" fill="#90a4ae"/>',
+    audit: '<rect ' + K + ' fill="#ffcc80" x="12" y="10" width="56" height="80" rx="6"/><rect fill="#fff" x="19" y="20" width="42" height="64" rx="3"/><rect ' + K + ' fill="#8d6e63" x="28" y="4" width="24" height="12" rx="3"/>' +
+      '<path fill="none" stroke="#43a047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M24 36L29 41L38 30M24 56L29 61L38 50"/><path stroke="#b0bec5" stroke-width="3.5" stroke-linecap="round" d="M43 36H56M43 56H56M24 74H48"/>' +
+      '<path ' + K + ' fill="#1e88e5" d="M70 52L92 58V72C92 84 82 92 76 94C70 92 56 84 56 72V58Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M64 72L70 78L82 64"/>',
+    hub: '<path ' + K + ' fill="#fff" d="M4 50C20 22 80 22 96 50C80 78 20 78 4 50Z"/><circle cx="50" cy="50" r="20" fill="#26a69a"/><circle cx="50" cy="50" r="10" fill="#263238"/><circle cx="56" cy="44" r="4" fill="#fff"/>' +
+      '<path stroke="#7e57c2" stroke-width="2.5" d="M14 18L30 30M86 18L70 30M50 4V18"/><circle cx="14" cy="18" r="5" fill="#7e57c2"/><circle cx="86" cy="18" r="5" fill="#ff7043"/><circle cx="50" cy="4" r="5" fill="#fdd835"/>'
   };
+  function badge(icon, cx, cy, sz, ring) {
+    var r = sz * 0.6;
+    return '<circle class="rw-badge" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#fff" stroke="' + ring + '" stroke-width="2.5" filter="url(#rw-badge)"/>' +
+      '<g transform="translate(' + (cx - sz * 0.42).toFixed(1) + ',' + (cy - sz * 0.42).toFixed(1) + ') scale(' + (sz * 0.84 / 100).toFixed(3) + ')">' + I[icon] + '</g>';
+  }
 
   /* Outer ring: application areas. Inner ring: methods. Order is clockwise from the top. */
   var outer = [
@@ -85,7 +109,7 @@
 
   var svg = '<svg viewBox="-410 -410 820 820" role="img" aria-label="Research map: methods in the inner ring, application areas in the outer ring">' +
     '<defs><radialGradient id="rw-metal" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".7" stop-color="#b9b9b9"/><stop offset="1" stop-color="#8e8e8e"/></radialGradient>' +
-    '<filter id="rw-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-opacity=".28"/></filter></defs>' +
+    '<filter id="rw-badge" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-opacity=".3"/></filter><filter id="rw-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-opacity=".28"/></filter></defs>' +
     '<circle r="402" fill="url(#rw-metal)" filter="url(#rw-shadow)"/><circle r="402" fill="none" stroke="#6f6f6f" stroke-width="2"/>';
 
   var segs = [];
@@ -94,13 +118,13 @@
     list.forEach(function (s, i) {
       var a0 = -Math.PI / 2 + i * step, a1 = a0 + step, am = (a0 + a1) / 2, fromTop = (i + 0.5) * 360 / n;
       var id = kind + i, w = r1 - r0;
-      var sz = kind === 'o' ? 64 : 42, lines = s.name.split('\n'), fs = kind === 'o' ? 15 : 12;
-      var c = pt(r0 + w * 0.52, am), th = lines.length * fs * 1.1, gapY = kind === 'o' ? 8 : 5, top = c[1] - (sz + gapY + th) / 2;
+      var sz = kind === 'o' ? 70 : 46, lines = s.name.split('\n'), fs = kind === 'o' ? 15 : 12;
+      var c = pt(r0 + w * 0.52, am), th = lines.length * fs * 1.1, gapY = kind === 'o' ? 14 : 9, top = c[1] - (sz + gapY + th) / 2;
       var ic = [c[0], top + sz / 2], lb = [c[0], top + sz + gapY + fs * 0.55];
       var dx = Math.cos(am) * 7, dy = Math.sin(am) * 7;
       out += '<g class="rw-seg" id="rw-' + id + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + s.name.replace('\n', ' ') + '" style="--dx:' + dx.toFixed(1) + 'px;--dy:' + dy.toFixed(1) + 'px;--deep:' + deep(fromTop) + '">' +
         '<path class="rw-shape" d="' + sector(r0, r1, a0, a1) + '" fill="' + color(fromTop) + '" stroke="#1d1d1d" stroke-width="2"/>' +
-        '<g transform="translate(' + (ic[0] - sz / 2).toFixed(1) + ',' + (ic[1] - sz / 2).toFixed(1) + ') scale(' + (sz / 100) + ')">' + I[s.icon] + '</g>' +
+        badge(s.icon, ic[0], ic[1], sz, deep(fromTop)) +
         '<text x="' + lb[0].toFixed(1) + '" y="' + lb[1].toFixed(1) + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="middle">' +
         lines.map(function (l, k) { return '<tspan x="' + lb[0].toFixed(1) + '" dy="' + (k ? fs * 1.1 : 0) + '">' + l + '</tspan>'; }).join('') + '</text></g>';
       segs.push({ id: id, s: s, kind: kind });
@@ -114,7 +138,7 @@
   function banner(y, t, w) { return '<g class="rw-banner"><rect x="' + (-w / 2) + '" y="' + (y - 15) + '" width="' + w + '" height="30" rx="7" fill="#fff" stroke="#1d1d1d" stroke-width="2.5"/><text y="' + (y + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" font-style="italic">' + t + '</text></g>'; }
   svg += banner(-398, 'Application Areas', 190) + banner(-215, 'Methods', 110);
   svg += '<g class="rw-hub" tabindex="0" role="button" aria-label="Show everything"><circle r="' + R.hub + '" fill="#fff" stroke="#1d1d1d" stroke-width="3" filter="url(#rw-shadow)"/>' +
-    '<g transform="translate(-22,-62) scale(.44)">' + I.hub + '</g>' +
+    '<g transform="translate(-26,-60) scale(.52)">' + I.hub + '</g>' +
     '<text y="6" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="0">Agentic</tspan><tspan x="0" dy="14">Vision-Language</tspan><tspan x="0" dy="14">Systems</tspan></text></g></svg>';
 
   host.innerHTML = '<div class="rw-figure">' + svg + '</div><div class="rw-panel" aria-live="polite"></div>';
