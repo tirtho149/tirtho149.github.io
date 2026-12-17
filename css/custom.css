@@ -219,7 +219,7 @@ a:hover { color: var(--leaf); }
 .t1 { --theme: #3a7d44; } .t2 { --theme: #6a9a3b; } .t3 { --theme: #4e8a6c; } .t4 { --theme: #8c9a36; } .t5 { --theme: #7d8a74; }
 .dark .t1 { --theme: #8fd19e; } .dark .t2 { --theme: #b5d98a; } .dark .t3 { --theme: #9fd4b8; } .dark .t4 { --theme: #d6dd8a; } .dark .t5 { --theme: #b9c4b0; }
 .dark a { color: #9fd49a; } .dark .pub-card-body .author-highlighted { color: #9fd49a; }
-.pub-themes { grid-template-columns: repeat(4, 1fr); }
+.pub-themes { grid-template-columns: repeat(3, 1fr); }
 .pub-theme-tile { background: var(--leaf-soft); }
 .pub-theme-head { scroll-margin-top: 80px; }
 @media (max-width: 991.98px) { .pub-themes { grid-template-columns: repeat(2, 1fr); } }
@@ -319,4 +319,4 @@ a:hover { color: var(--leaf); }
 .t6 { --theme: #56782f; --tint: #edf3dc; --tint2: #f8fbef; }
 .dark .t6 { --theme: #c3dc93; }
 .focus-wide { grid-column: 1 / -1; }
-@media (min-width: 1200px) { .pub-themes { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 1200px) { .pub-themes { grid-template-columns: repeat(3, 1fr); } }
