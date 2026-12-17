@@ -127,7 +127,7 @@
         <div class="focus-grid">
           <a class="focus-card t1" href="#pub-agriculture"><i class="fas fa-seedling focus-bg" aria-hidden="true"></i><span class="focus-n"><i class="fas fa-seedling"></i></span><span class="focus-name">Agriculture</span><span class="focus-q">Does it still work in a real field?</span><span class="focus-d">Agents that diagnose crop disease from symptoms, score pest injury for breeders, and measure what a season of drift costs.</span><span class="focus-k">SAGE &middot; SCAR &middot; ViBES &middot; MACE &middot; AgEval</span></a>
           <a class="focus-card t3" href="#pub-optimization"><i class="fas fa-diagram-project focus-bg" aria-hidden="true"></i><span class="focus-n"><i class="fas fa-diagram-project"></i></span><span class="focus-name">Optimization &amp; geometry</span><span class="focus-q">What if the constraint is the interesting part?</span><span class="focus-d">One-round federated learning without alignment, and models that decide how much compute each input needs.</span><span class="focus-k">FedQ-Vision &middot; bioMoR &middot; ADePT</span></a>
-          <a class="focus-card t6" href="#pub-reasoning"><i class="fas fa-eye focus-bg" aria-hidden="true"></i><span class="focus-n"><i class="fas fa-eye"></i></span><span class="focus-name">Visual reasoning &amp; agents</span><span class="focus-q">Does the evidence support the claim?</span><span class="focus-d">What evidence a claim about a vision-language model or an AI agent needs: reasoning-cost curves for visual simulation and drift conditions for refinement loops.</span><span class="focus-k">Mental Chronometry &middot; Refinement Loops</span></a>
+          <a class="focus-card t6" href="#pub-reasoning"><i class="fas fa-eye focus-bg" aria-hidden="true"></i><span class="focus-n"><i class="fas fa-eye"></i></span><span class="focus-name">Visual reasoning &amp; agents</span><span class="focus-q">Does the evidence support the claim?</span><span class="focus-d">What evidence a claim about a vision-language model needs: reasoning-cost curves for visual simulation.</span><span class="focus-k">Mental Chronometry</span></a>
           <a class="focus-card t2" href="#pub-biology"><i class="fas fa-dna focus-bg" aria-hidden="true"></i><span class="focus-n"><i class="fas fa-dna"></i></span><span class="focus-name">Biology &amp; health</span><span class="focus-q">Is the model reading the biology, or the batch?</span><span class="focus-d">Calibration tests for medical VLMs, audits of pathology encoders, and fair benchmarks for oncology models.</span><span class="focus-k">CLEAR &middot; TRAPS &middot; TabPFN probing</span></a>
           <a class="focus-card t4 focus-wide" href="#pub-finance"><i class="fas fa-chart-line focus-bg" aria-hidden="true"></i><span class="focus-n"><i class="fas fa-chart-line"></i></span><span class="focus-name">Finance &amp; economics</span><span class="focus-q">Does the edge survive out of sample?</span><span class="focus-d">World models for markets, walk-forward tests of when engineered features beat raw prices, and LLM analysis of business pitches.</span><span class="focus-k">AXIOM &middot; WM@Booth &middot; JBIM</span></a>
         </div>
@@ -375,24 +375,6 @@
             <a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="uploads/bib/mental-chronometry-for-vision-language-models.bib" title="Cite" aria-label="Cite"><i class="fas fa-quote-right"></i></a>
             </div>
             <div class="collapse" id="sum-mental-chronometry-for-vision-language-models"><p class="pub-summary">When a paper says a vision-language model <em>simulates</em> or <em>mentally rotates</em> space, accuracy cannot back the claim, and a rising reasoning-token curve alone cannot either: the model may narrate a rotation or retry a hard item without updating any spatial state. We adapt mental chronometry from psychology into a measurement contract, four rival accounts (stepwise update, narration, retry, direct), five tests and a claim ladder. A short analysis shows that fixed-cost retries produce a rising curve with no per-degree work, and gives two checks that separate retry from stepwise updating.</p></div>
-          </div>
-        </div>
-
-        <div class="pub-card">
-          <div class="pub-card-img"><img src="images/publications/refinement-drift.png" alt="Mean error settling while the spread of error grows over refinement rounds" loading="lazy"></div>
-          <div class="pub-card-body">
-            <div class="pub-title"><a href="https://tirtho149.github.io/refinement-drift/" target="_blank" rel="noopener">A Refinement Loop Contracts One Moment at a Time: Drift Conditions and Horizon Limits for Agent Self-Refinement</a></div>
-            <div class="pub-authors"><span class="author-highlighted">Tirtho Roy</span>, Ushashi Bhattacharjee</div>
-            <div class="pub-venue">MATH4AI Workshop: Foretelling the Future of AI through Mathematical Foundations, From Learning Architectures to Trustworthy Agents (<strong>MATH4AI</strong>), Montr&eacute;al, Canada. <span class="role-note">(Accepted &middot; first author)</span></div>
-            <div class="btn-links">
-            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://tirtho149.github.io/refinement-drift/" target="_blank" rel="noopener" title="Project page" aria-label="Project page"><i class="fas fa-globe"></i></a>
-            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://tirtho149.github.io/refinement-drift/static/paper.pdf" target="_blank" rel="noopener" title="Paper (PDF)" aria-label="Paper (PDF)"><i class="fas fa-file-pdf"></i></a>
-            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://openreview.net/forum?id=CoJ3TJNoRE" target="_blank" rel="noopener" title="OpenReview" aria-label="OpenReview"><i class="fas fa-book-open"></i></a>
-            <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://sites.google.com/view/math4aiworkshop2027" target="_blank" rel="noopener" title="Workshop" aria-label="Workshop"><i class="fas fa-users"></i></a>
-            <a class="btn btn-outline-primary btn-page-header btn-sm" data-toggle="collapse" href="#sum-refinement-drift" role="button" aria-expanded="false" aria-controls="sum-refinement-drift" title="Summary" aria-label="Summary"><i class="fas fa-align-left"></i></a>
-            <a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="uploads/bib/refinement-drift.bib" title="Cite" aria-label="Cite"><i class="fas fa-quote-right"></i></a>
-            </div>
-            <div class="collapse" id="sum-refinement-drift"><p class="pub-summary">When an agent refines its own answer round after round, the average error can settle while the spread of error grows every round. We show that a convergence claim for such a loop must name which moment of the error it covers, the floor it settles to and how many rounds it holds for. The analysis covers <strong>vision-language agents that reason over images</strong>.</p></div>
           </div>
         </div>
 
@@ -787,10 +769,6 @@
             <tr>
               <td><i class="fas fa-heartbeat fa-fw pr-1"></i> December 2026</td>
               <td>Our position paper <a href="https://tirtho149.github.io/reversal-trials/" target="_blank" rel="noopener"><i>Can It Predict the Trials That Overturned Practice? Reversal-Stratified Trial Agreement for Record-Trained Medical World Models</i></a> was accepted at the <a href="https://med-wm.github.io/aaai27-mwm/" target="_blank" rel="noopener">AAAI 2027 Workshop on Medical World Models (MedWM 2027)</a>, Montr&eacute;al. It scores a medical world model separately on practices that trials reversed and practices they reaffirmed. Joint work with Ushashi Bhattacharjee. <a href="https://openreview.net/forum?id=2NDHaf8vRu" target="_blank" rel="noopener">OpenReview</a>.</td>
-            </tr>
-            <tr>
-              <td><i class="fas fa-infinity fa-fw pr-1"></i> December 2026</td>
-              <td>Our paper <a href="https://tirtho149.github.io/refinement-drift/" target="_blank" rel="noopener"><i>A Refinement Loop Contracts One Moment at a Time: Drift Conditions and Horizon Limits for Agent Self-Refinement</i></a> was accepted at the <a href="https://sites.google.com/view/math4aiworkshop2027" target="_blank" rel="noopener">MATH4AI Workshop: Foretelling the Future of AI through Mathematical Foundations, From Learning Architectures to Trustworthy Agents</a>, Montr&eacute;al. It shows that the average error of a self-refining agent can settle while its spread grows every round. Joint work with Ushashi Bhattacharjee. <a href="https://openreview.net/forum?id=CoJ3TJNoRE" target="_blank" rel="noopener">OpenReview</a>.</td>
             </tr>
             <tr>
               <td><i class="fas fa-users fa-fw pr-1"></i> December 2026</td>
