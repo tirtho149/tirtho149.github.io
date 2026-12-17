@@ -157,7 +157,7 @@
   }
   function show(seg) {
     if (!seg) {
-      panel.innerHTML = '<p class="rw-kicker">Research map</p><h3>Methods inside, applications outside</h3><p>Hover a segment to see where a method is used, or click it for its papers.</p>' +
+      panel.innerHTML = '<p class="rw-kicker">Research map</p><h3>Methods inside, applications outside</h3><p>Hover a segment to see where a method is used. Click it to list its papers here and filter the paper list below.</p>' +
         '<p class="rw-count">' + inner.length + ' methods &middot; ' + outer.length + ' application areas &middot; ' + Object.keys(P).length + ' papers</p>';
       panel.style.removeProperty('--deep'); return;
     }
@@ -169,7 +169,43 @@
     panel.querySelectorAll('.rw-chip').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.go); }); });
   }
   function find(id) { return segs.filter(function (x) { return x.id === id; })[0]; }
-  function pick(id) { current = id ? find(id) : null; light(current); show(current); }
+
+  /* The wheel filters the paper list below, the role the theme boxes used to play. */
+  function cardFor(url) {
+    var a = document.querySelector('#publications .pub-title a[href="' + url + '"]');
+    return a ? a.closest('.pub-card') : null;
+  }
+  var countEl = document.getElementById('pub-count'), savedCount = null;
+  function filterList(seg) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#publications .pub-card'));
+    var keep = seg ? seg.s.papers.map(function (k) { return cardFor(P[k][1]); }).filter(Boolean) : null;
+    cards.forEach(function (c) { c.classList.toggle('rw-hidden', !!keep && keep.indexOf(c) < 0); });
+    document.querySelectorAll('#publications .pub-theme-head').forEach(function (h) {
+      var n = h.nextElementSibling, any = false;
+      while (n && !n.classList.contains('pub-theme-head')) { if (n.classList.contains('pub-card') && !n.classList.contains('rw-hidden') && !n.classList.contains('is-hidden')) any = true; n = n.nextElementSibling; }
+      h.classList.toggle('rw-hidden', !!keep && !any);
+    });
+    if (countEl) {
+      if (keep) { if (savedCount === null) savedCount = countEl.textContent; countEl.textContent = keep.length + ' papers on ' + seg.s.name.replace('\n', ' '); }
+      else if (savedCount !== null) { countEl.textContent = savedCount; savedCount = null; }
+    }
+    return keep ? keep.length : 0;
+  }
+  function jump() {
+    var first = document.querySelector('#publications .pub-card:not(.rw-hidden):not(.is-hidden)');
+    if (first) window.scrollTo({ top: first.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' });
+  }
+  function pick(id) {
+    current = id ? find(id) : null; light(current); show(current);
+    var n = filterList(current);
+    if (current) {
+      var bar = document.createElement('div'); bar.className = 'rw-actions';
+      bar.innerHTML = '<button type="button" class="rw-btn rw-go">Jump to the ' + n + ' papers <i class="fas fa-arrow-down"></i></button><button type="button" class="rw-btn rw-all">Show all papers</button>';
+      panel.appendChild(bar);
+      bar.querySelector('.rw-go').addEventListener('click', jump);
+      bar.querySelector('.rw-all').addEventListener('click', function () { pick(null); });
+    }
+  }
 
   all.forEach(function (g) {
     var seg = find(g.dataset.id);
