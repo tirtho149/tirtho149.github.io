@@ -109,7 +109,7 @@
 #profile .profile-btns .btn { border-radius: 999px; padding: .3rem .9rem; font-weight: 600; }
 
 /* Profile photo: larger, circular */
-#profile .avatar.avatar-circle { width: 180px; height: 180px; max-width: 60vw; max-height: 60vw; border-radius: 50%; object-fit: cover; object-position: center 30%; }
+#profile .avatar.avatar-circle { width: 160px; height: 160px; max-width: 50vw; max-height: 50vw; border-radius: 50%; object-fit: cover; object-position: center 30%; }
 
 /* Publication cards: figure on the left; title, authors, venue and icon links on the right. */
 #publications .container { max-width: 1100px; }
@@ -376,3 +376,7 @@ a:hover { color: var(--leaf); }
 .dark .accept-ticker { background: linear-gradient(90deg, #142a19 0%, #1d3a23 100%); }
 .dark .ticker-item { background: #1f2a22; color: #d5ddd1; } .dark .ticker-item strong { color: var(--theme); }
 .dark .ticker-detail { background: #18211b; }
+
+/* Profile column matched to About text height (2026-12-17) */
+#profile { padding-top: 12px; }
+#profile .portrait-title h2 { margin-top: .4rem; }
