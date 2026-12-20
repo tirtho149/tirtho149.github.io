@@ -412,3 +412,6 @@ a:hover { color: var(--leaf); }
 .rw-btn { border: 1px solid var(--deep); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; cursor: pointer; background: #fff; color: var(--deep); }
 .rw-btn.rw-go { background: var(--deep); color: #fff; }
 .rw-btn:hover { filter: brightness(1.1); }
+
+/* News ticker clears the fixed 50px navbar (body margin is only 40px) and gets breathing room (2026-12-20) */
+.accept-ticker { margin-top: 10px; padding: .8rem 1rem .75rem; }
