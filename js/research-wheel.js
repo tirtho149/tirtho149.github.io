@@ -17,6 +17,7 @@
     dental: ['Federated prompt selection for 3D dental imaging', 'https://tirtho149.github.io/feddental3d-icl/'],
     reversal: ['Reversal-stratified trial agreement', 'https://tirtho149.github.io/reversal-trials/'],
     gsb: ['GenomeSafeBench', 'https://genomesafebench.github.io/'],
+    lbnf: ['LBN-F', 'https://lbn-f.github.io/'],
     clear: ['CLEAR', 'https://medreason-clear.github.io/'],
     decod: ['Decodability Under Control', 'https://histopathology-eval.github.io/'],
     traps: ['TRAPS', 'https://arxiv.org/abs/2606.09898'],
@@ -91,7 +92,7 @@
     { name: 'Adaptive\nCompute', icon: 'loop', d: 'Mixture-of-recursions and learned early stopping: spend compute where the input needs it.', papers: ['biomor', 'adept'] },
     { name: 'Federated\nLearning', icon: 'fed', d: 'One-round federated learning across heterogeneous encoders without alignment.', papers: ['fedq', 'dental'] },
     { name: 'Calibration and\nUncertainty', icon: 'gauge', d: 'Knowing when a model should abstain, under corruption and distribution shift.', papers: ['clear', 'rice', 'scar'] },
-    { name: 'Evaluation\nand Auditing', icon: 'audit', d: 'Benchmarks and controls that say what a score can and cannot claim.', papers: ['gsb', 'decod', 'chrono', 'reversal', 'ageval', 'wm'] }
+    { name: 'Evaluation\nand Auditing', icon: 'audit', d: 'Benchmarks and controls that say what a score can and cannot claim.', papers: ['gsb', 'lbnf', 'decod', 'chrono', 'reversal', 'ageval', 'wm'] }
   ];
 
   var NS = 'http://www.w3.org/2000/svg';
