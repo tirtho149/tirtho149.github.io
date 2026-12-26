@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology</title>
+<meta name="description" content="Predicting spatial gene expression from standard H&amp;E images could extend molecular analysis to tissues without spatial transcriptomic measurements.">
+<link rel="canonical" href="https://tirtho149.github.io/papers/mist-spatial-gene-expression-histology/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology">
+<meta property="og:description" content="Predicting spatial gene expression from standard H&amp;E images could extend molecular analysis to tissues without spatial transcriptomic measurements.">
+<meta property="og:url" content="https://tirtho149.github.io/papers/mist-spatial-gene-expression-histology/">
+<meta property="og:image" content="https://tirtho149.github.io/images/publications/mist.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology">
+<meta name="citation_author" content="Howlader, Koushik">
+<meta name="citation_author" content="Roy, Tirtho">
+<meta name="citation_author" content="Islam, Md Tauhidul">
+<meta name="citation_author" content="Le, Wei">
+<meta name="citation_publication_date" content="2026/10/13">
+<meta name="citation_arxiv_id" content="2610.18769">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology", "name": "MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology", "url": "https://tirtho149.github.io/papers/mist-spatial-gene-expression-histology/", "description": "Predicting spatial gene expression from standard H&E images could extend molecular analysis to tissues without spatial transcriptomic measurements.", "author": [{"@type": "Person", "name": "Koushik Howlader"}, {"@type": "Person", "name": "Tirtho Roy", "url": "https://tirtho149.github.io/"}, {"@type": "Person", "name": "Md Tauhidul Islam"}, {"@type": "Person", "name": "Wei Le"}], "datePublished": "2026-10-13", "inLanguage": "en", "image": "https://tirtho149.github.io/images/publications/mist.png", "sameAs": ["https://arxiv.org/abs/2610.18769"]}</script>
+<link rel="icon" href="/images/favicon.png">
+<style>body{font:17px/1.65 Georgia,serif;color:#222;background:#fff;max-width:760px;margin:0 auto;padding:2rem 1.2rem}a{color:#2f5d36}h1{font-size:1.7rem;line-height:1.3;color:#24472a}h2{font-size:1.15rem;color:#2f5d36;margin-top:2rem}.v{color:#555}img{max-width:100%;height:auto;margin:1rem 0}pre{background:#f3f7f2;padding:1rem;overflow-x:auto;font-size:.82rem;border-left:3px solid #2f5d36}li{margin:.55rem 0}</style>
+</head>
+<body>
+<p><a href="/">Tirtho Roy</a> / <a href="/papers/">Papers</a></p>
+<h1>MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology</h1>
+<p>Koushik Howlader, Tirtho Roy, Md Tauhidul Islam, Wei Le</p>
+<p class="v">arXiv preprint arXiv:2610.18769, 2026</p>
+<p><a href="https://arxiv.org/abs/2610.18769">arXiv</a> &middot; <a href="https://arxiv.org/pdf/2610.18769">PDF</a></p>
+<img src="/images/publications/mist.png" alt="Main figure of the paper: MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology">
+<h2>Abstract</h2>
+<p>Predicting spatial gene expression from standard H&amp;E images could extend molecular analysis to tissues without spatial transcriptomic measurements. A standard Transformer applies self-attention over spots but ignores where each spot sits in the tissue, whereas a spot&#x27;s molecular state depends on tissue context at multiple spatial scales. Building on this insight, we introduce MIST, a Multi-context Spatial Transformer that augments the self-attention backbone with two context pathways applied in every layer: a coordinate-invariant local pathway that attends over spatial k-nearest-neighbor spots, and a slide pathway that broadcasts a whole-slide summary to every spot; the model predicts all spots in a single forward pass. Because coordinates enter only through pairwise distances, the local pathway is invariant to translations, rotations, and reflections when image features are fixed. In intra-cohort evaluation across six human organ cohorts from HEST-1k, MIST improves mean Pearson correlation over the strongest evaluated baseline by 9.7%, 11.6%, and 11.4% for 10-, 50-, and 100-gene panels, respectively, with the lowest average MSE and MAE. MIST further improves leave-one-organ-out transfer by 6.0% over the next strongest baseline, attains the best expression-derived domain recovery (highest mean ARI and NMI at every clustering resolution, and higher NMI than the closest baseline on 84% of held-out slides), and reproduces spatial expression patterns of selected cancer-marker genes. Together, these results show that adding local and slide context to a vanilla Transformer backbone is an effective approach to spatial gene expression prediction from histology.</p>
+<h2>Cite</h2>
+<pre>@misc{howlader2026mist,
+  title = {{MIST: Multi-Scale Spatial Context for Gene Expression Prediction from Histology}},
+  author = {Howlader, Koushik and Roy, Tirtho and Islam, Md Tauhidul and Le, Wei},
+  eprint = {2610.18769},
+  archivePrefix = {arXiv},
+  year = {2026}
+}</pre>
+</body>
+</html>
