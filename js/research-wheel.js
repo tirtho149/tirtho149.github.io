@@ -19,6 +19,7 @@
     reversal: ['Reversal-stratified trial agreement', 'https://tirtho149.github.io/reversal-trials/'],
     handoffs: ['Structured Handoffs', 'https://tirtho149.github.io/clinician-handoffs/'],
     witness: ['Show the Reader a Witness', 'https://tirtho149.github.io/show-a-witness/'],
+    silence: ['Electoral Silence', 'https://tirtho149.github.io/electoral-silence/'],
     gsb: ['GenomeSafeBench', 'https://genomesafebench.github.io/'],
     lbnf: ['LBN-F', 'https://lbn-f.github.io/'],
     clear: ['CLEAR', 'https://medreason-clear.github.io/'],
@@ -95,7 +96,7 @@
     { name: 'Adaptive\nCompute', icon: 'loop', d: 'Mixture-of-recursions and learned early stopping: spend compute where the input needs it.', papers: ['biomor', 'adept'] },
     { name: 'Federated\nLearning', icon: 'fed', d: 'One-round federated learning across heterogeneous encoders without alignment.', papers: ['fedq', 'dental'] },
     { name: 'Calibration and\nUncertainty', icon: 'gauge', d: 'Knowing when a model should abstain, under corruption and distribution shift.', papers: ['clear', 'rice', 'scar'] },
-    { name: 'Evaluation\nand Auditing', icon: 'audit', d: 'Benchmarks and controls that say what a score can and cannot claim.', papers: ['gsb', 'lbnf', 'umod', 'decod', 'chrono', 'reversal', 'witness', 'ageval', 'wm'] }
+    { name: 'Evaluation\nand Auditing', icon: 'audit', d: 'Benchmarks and controls that say what a score can and cannot claim.', papers: ['gsb', 'lbnf', 'umod', 'decod', 'chrono', 'reversal', 'witness', 'silence', 'ageval', 'wm'] }
   ];
 
   var NS = 'http://www.w3.org/2000/svg';
