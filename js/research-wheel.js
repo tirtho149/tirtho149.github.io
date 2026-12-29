@@ -17,6 +17,8 @@
     umod: ['U-Mod', 'https://tirtho149.github.io/umod/'],
     dental: ['Federated prompt selection for 3D dental imaging', 'https://tirtho149.github.io/feddental3d-icl/'],
     reversal: ['Reversal-stratified trial agreement', 'https://tirtho149.github.io/reversal-trials/'],
+    handoffs: ['Structured Handoffs', 'https://tirtho149.github.io/clinician-handoffs/'],
+    witness: ['Show the Reader a Witness', 'https://tirtho149.github.io/show-a-witness/'],
     gsb: ['GenomeSafeBench', 'https://genomesafebench.github.io/'],
     lbnf: ['LBN-F', 'https://lbn-f.github.io/'],
     clear: ['CLEAR', 'https://medreason-clear.github.io/'],
@@ -83,7 +85,7 @@
     { name: 'Spatial\nTranscriptomics', icon: 'spots', d: 'Predicting gene expression for each tissue spot from a histology image.', papers: ['adept', 'mist', 'mint'] },
     { name: 'Genomics\nand Omics', icon: 'dna', d: 'Gene- and pathway-level learning, and privacy audits of synthetic single-cell data.', papers: ['biomor', 'gsb', 'traps'] },
     { name: 'Computational\nPathology', icon: 'microscope', d: 'Which molecular signal pathology foundation models really carry, tested with controls.', papers: ['decod', 'adept', 'mint'] },
-    { name: 'Medical\nReasoning', icon: 'steth', d: 'Calibrated medical VLM reasoning, multi-agent review loops and world models scored on reversed trials.', papers: ['clear', 'loops', 'reversal'] },
+    { name: 'Medical\nReasoning', icon: 'steth', d: 'Calibrated medical VLM reasoning, multi-agent review loops and world models scored on reversed trials.', papers: ['clear', 'loops', 'reversal', 'handoffs'] },
     { name: 'Dental and\n3D Imaging', icon: 'tooth', d: 'Privacy-preserving federated learning across 2D and 3D dental scans.', papers: ['dental'] },
     { name: 'Finance and\nMarkets', icon: 'candles', d: 'World models for markets, walk-forward tests and LLM reads of business pitches.', papers: ['axiom', 'wm', 'jbim'] }
   ];
@@ -93,7 +95,7 @@
     { name: 'Adaptive\nCompute', icon: 'loop', d: 'Mixture-of-recursions and learned early stopping: spend compute where the input needs it.', papers: ['biomor', 'adept'] },
     { name: 'Federated\nLearning', icon: 'fed', d: 'One-round federated learning across heterogeneous encoders without alignment.', papers: ['fedq', 'dental'] },
     { name: 'Calibration and\nUncertainty', icon: 'gauge', d: 'Knowing when a model should abstain, under corruption and distribution shift.', papers: ['clear', 'rice', 'scar'] },
-    { name: 'Evaluation\nand Auditing', icon: 'audit', d: 'Benchmarks and controls that say what a score can and cannot claim.', papers: ['gsb', 'lbnf', 'umod', 'decod', 'chrono', 'reversal', 'ageval', 'wm'] }
+    { name: 'Evaluation\nand Auditing', icon: 'audit', d: 'Benchmarks and controls that say what a score can and cannot claim.', papers: ['gsb', 'lbnf', 'umod', 'decod', 'chrono', 'reversal', 'witness', 'ageval', 'wm'] }
   ];
 
   var NS = 'http://www.w3.org/2000/svg';
